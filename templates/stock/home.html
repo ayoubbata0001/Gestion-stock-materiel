@@ -1,0 +1,14 @@
+<!-- stock/templates/stock/home.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+</head>
+<body>
+    <h1>Bienvenue {{ request.user.username }}</h1>
+    <p>Ceci est la page d'accueil protégée.</p>
+    <a href="{% url 'accounts:logout' %}">Se déconnecter</a>
+</body>
+</html>
+

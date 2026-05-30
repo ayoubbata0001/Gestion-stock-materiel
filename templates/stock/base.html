@@ -1,0 +1,154 @@
+{% load static %}  {# Chargement des fichiers statiques #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    {# Métadonnées de base #}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {# Titre dynamique avec bloc surchargeable #}
+    <title>{% block title %}Gestion de Stock{% endblock %}</title>
+    <style>
+        /* Styles de base pour tout le site */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        /* Style du conteneur principal pour les formulaires d'édition */
+        .edit-form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Style des titres principaux */
+        h1 {
+            color: #27ae60;  /* Vert principal */
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        /* Style des groupes de champs dans les formulaires */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Style des étiquettes de champs */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;  /* Bleu foncé */
+        }
+
+        /* Style des champs de saisie et listes déroulantes */
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Style des champs au focus */
+        input:focus, select:focus {
+            border-color: #27ae60;  /* Vert principal */
+            outline: none;
+        }
+
+        /* Conteneur des boutons d'action */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* Style commun pour les boutons Sauvegarder et Annuler */
+        .btn-save, .btn-cancel {
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            flex: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Style spécifique du bouton Sauvegarder */
+        .btn-save {
+            background: #27ae60;  /* Vert */
+            color: white;
+            border: none;
+        }
+
+        /* Style spécifique du bouton Annuler */
+        .btn-cancel {
+            background: #e74c3c;  /* Rouge */
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Effet de survol sur les boutons */
+        .btn-save:hover, .btn-cancel:hover {
+            opacity: 0.9;
+        }
+
+        /* Style du conteneur de messages */
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        /* Style commun pour tous les messages */
+        .messages li {
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Style des messages de succès */
+        .messages .success {
+            background: #d4edda;  /* Vert clair */
+            color: #155724;      /* Vert foncé */
+        }
+
+        /* Style des messages d'erreur */
+        .messages .error {
+            background: #f8d7da;  /* Rouge clair */
+            color: #721c24;      /* Rouge foncé */
+        }
+    </style>
+    {# Bloc pour CSS supplémentaire dans les templates enfants #}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {# Affichage des messages (succès, erreur, etc.) #}
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {# Bloc principal pour le contenu des templates enfants #}
+    {% block content %}{% endblock %}
+
+    {# Bloc pour JavaScript supplémentaire dans les templates enfants #}
+    {% block extra_js %}{% endblock %}
+</body>
+</html> 

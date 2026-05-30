@@ -1,0 +1,60 @@
+{# Hérite du template de base #}
+{% extends "stock/base.html" %}
+
+{# Bloc de contenu principal #}
+{% block content %}
+{# Conteneur du formulaire d'édition avec style prédéfini #}
+<div class="edit-form-container">
+    <h1>Modifier l'achat</h1>
+    {# Formulaire de modification avec méthode POST #}
+    <form method="post">
+        {% csrf_token %}  {# Protection CSRF #}
+        
+        {# Champ Date d'achat avec formatage YYYY-MM-DD #}
+        <div class="form-group">
+            <label for="date_achat">Date d'achat</label>
+            <input type="date" id="date_achat" name="date_achat" value="{{ achat.date_achat|date:'Y-m-d' }}" required>
+        </div>
+        
+        {# Champ Quantité achetée #}
+        <div class="form-group">
+            <label for="quantite">Quantité</label>
+            <input type="number" id="quantite" name="quantite" value="{{ achat.quantite }}" required>
+        </div>
+        
+        {# Liste déroulante des clients #}
+        <div class="form-group">
+            <label for="client">Client</label>
+            <select id="client" name="client" required>
+                {# Boucle sur tous les clients disponibles #}
+                {% for client in clients %}
+                    {# Option sélectionnée si c'est le client actuel de l'achat #}
+                    <option value="{{ client.id }}" {% if client.id == achat.client.id %}selected{% endif %}>
+                        {{ client.nom }} {{ client.prenom }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        {# Liste déroulante des produits #}
+        <div class="form-group">
+            <label for="produit">Produit</label>
+            <select id="produit" name="produit" required>
+                {# Boucle sur tous les produits disponibles #}
+                {% for produit in produits %}
+                    {# Option sélectionnée si c'est le produit actuel de l'achat #}
+                    <option value="{{ produit.id }}" {% if produit.id == achat.produit.id %}selected{% endif %}>
+                        {{ produit.designation }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        {# Boutons d'action #}
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Enregistrer</button>
+            <a href="{% url 'stock:dashboard' %}" class="btn-cancel">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %} 

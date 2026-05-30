@@ -1,0 +1,716 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Dashboard Admin - Gestion Stock</title>
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  /* Styles CSS pour le corps de la page et les éléments HTML */
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+  }
+
+  /* Style du conteneur principal utilisant Flexbox */
+  .container {
+    display: flex; height: 100vh;
+  }
+
+  /* Styles pour la barre latérale de navigation */
+  nav.sidebar {
+    width: 280px;
+    background: #2c3e50;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding-top: 30px;
+  }
+
+  /* Style du titre dans la barre latérale */
+  nav.sidebar h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    font-size: 1.6em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Style de l'icône admin dans la barre latérale */
+  .admin-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #27ae60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+  }
+
+  /* Style des liens dans la barre latérale */
+  nav.sidebar a {
+    padding: 15px 30px;
+    color: #bdc3c7;
+    text-decoration: none;
+    font-weight: 600;
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  /* Style des icônes dans les liens de la barre latérale */
+  nav.sidebar a i {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+  }
+
+  /* Style des liens au survol et actifs */
+  nav.sidebar a:hover, nav.sidebar a.active {
+    background: #34495e;
+    color: #ecf0f1;
+    border-left: 4px solid #27ae60;
+  }
+
+  /* Style du contenu principal */
+  main.content {
+    flex-grow: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+  }
+
+  /* Style des titres de section */
+  h1.section-title {
+    color: #27ae60;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  /* Style des formulaires */
+  form {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.1);
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+
+  /* Style des labels dans les formulaires */
+  form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+
+  /* Style des champs de saisie et des listes déroulantes */
+  form input, form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1.5px solid #bdc3c7;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+  }
+
+  /* Style des champs de saisie au focus */
+  form input:focus, form select:focus {
+    border-color: #27ae60;
+    outline: none;
+  }
+
+  /* Style des boutons dans les formulaires */
+  form button {
+    background: #27ae60;
+    border: none;
+    color: white;
+    padding: 12px 0;
+    font-weight: 700;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+  }
+
+  /* Style des boutons au survol */
+  form button:hover {
+    background: #219150;
+  }
+
+  /* Style des tableaux */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 50px;
+  }
+
+  /* Style des cellules d'en-tête et de données */
+  table th, table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+
+  /* Style des en-têtes de tableau */
+  table th {
+    background: #27ae60;
+    color: white;
+    font-weight: 700;
+  }
+
+  /* Style des lignes de tableau au survol */
+  table tbody tr:hover {
+    background-color: #ecf9f1;
+  }
+
+  /* Style des cartes de statistiques */
+  .stats-cards {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+
+  /* Style de chaque carte de statistique */
+  .stats-card {
+    background: white;
+    box-shadow: 0 2px 15px rgb(0 0 0 / 0.1);
+    border-radius: 12px;
+    flex: 1 1 200px;
+    padding: 30px 25px;
+    text-align: center;
+  }
+
+  /* Style des titres dans les cartes de statistiques */
+  .stats-card h3 {
+    font-size: 2.6em;
+    color: #27ae60;
+    margin: 0 0 10px;
+  }
+
+  /* Style des paragraphes dans les cartes de statistiques */
+  .stats-card p {
+    margin: 0;
+    font-weight: 600;
+    color: #555;
+  }
+
+  /* Style des boutons d'action */
+  .action-buttons {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+  }
+
+  /* Style général des boutons d'action */
+  .action-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+  }
+
+  /* Style du bouton Ajouter */
+  .add-btn {
+    background-color: #27ae60;
+    color: white;
+  }
+
+  /* Style du bouton Modifier */
+  .edit-btn {
+    background-color: #f39c12;
+    color: white;
+  }
+
+  /* Style du bouton Supprimer */
+  .delete-btn {
+    background-color: #e74c3c;
+    color: white;
+  }
+
+  /* Style du bouton Vérifier */
+  .verify-btn {
+    background-color: #3498db;
+    color: white;
+  }
+
+  /* Style des boutons d'action au survol */
+  .action-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* Style des cases à cocher dans les tableaux */
+  .select-row {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Style de la boîte de dialogue de confirmation */
+  .confirm-dialog {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+  }
+
+  /* Style des boutons dans la boîte de dialogue */
+  .confirm-dialog .buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <!-- Conteneur principal -->
+  <div class="container">
+    <!-- Barre de navigation latérale -->
+    <nav class="sidebar">
+      <!-- En-tête de la barre latérale -->
+      <h2><div class="admin-icon"><i class="fas fa-user-shield"></i></div>Admin Stock</h2>
+      <!-- Liens de navigation -->
+      <a href="#clients" class="active"><i class="fas fa-users"></i>Gestion Clients</a>
+      <a href="#produits"><i class="fas fa-box"></i>Gestion Produits</a>
+      <a href="#achats"><i class="fas fa-shopping-cart"></i>Gestion Achats</a>
+      <a href="#fournisseurs"><i class="fas fa-truck"></i>Gestion Fournisseurs</a>
+      <a href="#stats"><i class="fas fa-chart-bar"></i>Statistiques</a>
+      <!-- Lien de déconnexion -->
+      <a href="{% url 'accounts:logout' %}" style="margin-top:auto; padding:15px 30px; border-top:1px solid #34495e; color:#e74c3c; font-weight: 700;">
+        <i class="fas fa-sign-out-alt"></i>Déconnexion
+      </a>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="content">
+
+      <!-- Section Gestion des Clients -->
+      <section id="clients">
+        <h1 class="section-title">Gestion des Clients</h1>
+        <!-- Boutons d'action pour les clients -->
+        <div class="action-buttons">
+          <button class="action-btn add-btn" onclick="showAddForm('client')">Ajouter</button>
+          <button class="action-btn edit-btn" onclick="editSelected('client')">Modifier</button>
+          <button class="action-btn delete-btn" onclick="deleteSelected('client')">Supprimer</button>
+          <button class="action-btn verify-btn" onclick="verifySelected('client')">Vérifier</button>
+        </div>
+        <!-- Formulaire d'ajout de client -->
+        <form method="post" action="{% url 'stock:add_client' %}" id="clientForm">
+          {% csrf_token %}
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" required maxlength="150" />
+
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" name="prenom" required maxlength="150" />
+
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="adresse">Adresse</label>
+          <input type="text" id="adresse" name="adresse" required maxlength="255" />
+
+          <label for="telephone">Numéro téléphone</label>
+          <input type="tel" id="telephone" name="telephone" required maxlength="20" />
+
+          <button type="submit">Ajouter Client</button>
+        </form>
+
+        <!-- Tableau des clients -->
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" onclick="toggleAll('client')" /></th>
+              <th>Nom</th><th>Prénom</th><th>Email</th><th>Adresse</th><th>Téléphone</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for client in clients %}
+              <tr>
+                <td><input type="checkbox" class="select-row" data-id="{{ client.id }}" data-type="client" /></td>
+                <td>{{ client.nom }}</td>
+                <td>{{ client.prenom }}</td>
+                <td>{{ client.email }}</td>
+                <td>{{ client.adresse }}</td>
+                <td>{{ client.telephone }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="6" style="text-align:center; color:#888;">Aucun client ajouté</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section Gestion des Produits -->
+      <section id="produits">
+        <h1 class="section-title">Gestion des Produits</h1>
+        <!-- Boutons d'action pour les produits -->
+        <div class="action-buttons">
+          <button class="action-btn add-btn" onclick="showAddForm('produit')">Ajouter</button>
+          <button class="action-btn edit-btn" onclick="editSelected('produit')">Modifier</button>
+          <button class="action-btn delete-btn" onclick="deleteSelected('produit')">Supprimer</button>
+          <button class="action-btn verify-btn" onclick="verifySelected('produit')">Vérifier</button>
+        </div>
+        <!-- Formulaire d'ajout de produit -->
+        <form method="post" action="{% url 'stock:add_produit' %}" id="produitForm">
+          {% csrf_token %}
+          <label for="reference">Référence</label>
+          <input type="text" id="reference" name="reference" required maxlength="100" />
+
+          <label for="prix">Prix</label>
+          <input type="number" id="prix" name="prix" min="0" step="0.01" required />
+
+          <label for="fournisseur">Fournisseur</label>
+          <select id="fournisseur" name="fournisseur" required>
+            <option value="" disabled selected>-- Choisissez un fournisseur --</option>
+            {% for fournisseur in fournisseurs %}
+              <option value="{{ fournisseur.id }}">{{ fournisseur.libelle }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="designation">Désignation</label>
+          <input type="text" id="designation" name="designation" required maxlength="255" />
+
+          <label for="quantite">Quantité</label>
+          <input type="number" id="quantite" name="quantite" min="0" required />
+
+          <button type="submit">Ajouter Produit</button>
+        </form>
+
+        <!-- Tableau des produits -->
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" onclick="toggleAll('produit')" /></th>
+              <th>Référence</th><th>Prix</th><th>Fournisseur</th><th>Désignation</th><th>Quantité</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for produit in produits %}
+              <tr>
+                <td><input type="checkbox" class="select-row" data-id="{{ produit.id }}" data-type="produit" /></td>
+                <td>{{ produit.reference }}</td>
+                <td>{{ produit.prix }} €</td>
+                <td>{{ produit.fournisseur.libelle }}</td>
+                <td>{{ produit.designation }}</td>
+                <td>{{ produit.quantite }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="6" style="text-align:center; color:#888;">Aucun produit ajouté</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section Gestion des Achats -->
+      <section id="achats">
+        <h1 class="section-title">Gestion des Achats</h1>
+        <!-- Boutons d'action pour les achats -->
+        <div class="action-buttons">
+          <button class="action-btn add-btn" onclick="showAddForm('achat')">Ajouter</button>
+          <button class="action-btn edit-btn" onclick="editSelected('achat')">Modifier</button>
+          <button class="action-btn delete-btn" onclick="deleteSelected('achat')">Supprimer</button>
+          <button class="action-btn verify-btn" onclick="verifySelected('achat')">Vérifier</button>
+        </div>
+        <!-- Formulaire d'ajout d'achat -->
+        <form method="post" action="{% url 'stock:add_achat' %}" id="achatForm">
+          {% csrf_token %}
+          <label for="date_achat">Date d'achat</label>
+          <input type="date" id="date_achat" name="date_achat" required />
+
+          <label for="quantite_achat">Quantité</label>
+          <input type="number" id="quantite_achat" name="quantite" min="1" required />
+
+          <label for="client_achat">Client</label>
+          <select id="client_achat" name="client" required>
+            <option value="" disabled selected>-- Choisissez un client --</option>
+            {% for client in clients %}
+              <option value="{{ client.id }}">{{ client.nom }} {{ client.prenom }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="produit_achat">Produit</label>
+          <select id="produit_achat" name="produit" required>
+            <option value="" disabled selected>-- Choisissez un produit --</option>
+            {% for produit in produits %}
+              <option value="{{ produit.id }}">{{ produit.designation }}</option>
+            {% endfor %}
+          </select>
+
+          <button type="submit">Ajouter Achat</button>
+        </form>
+
+        <!-- Tableau des achats -->
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" onclick="toggleAll('achat')" /></th>
+              <th>Date d'achat</th><th>Quantité</th><th>Client</th><th>Produit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for achat in achats %}
+              <tr>
+                <td><input type="checkbox" class="select-row" data-id="{{ achat.id }}" data-type="achat" /></td>
+                <td>{{ achat.date_achat }}</td>
+                <td>{{ achat.quantite }}</td>
+                <td>{{ achat.client.nom }} {{ achat.client.prenom }}</td>
+                <td>{{ achat.produit.designation }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" style="text-align:center; color:#888;">Aucun achat enregistré</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section Gestion des Fournisseurs -->
+      <section id="fournisseurs">
+        <h1 class="section-title">Gestion des Fournisseurs</h1>
+        <!-- Boutons d'action pour les fournisseurs -->
+        <div class="action-buttons">
+          <button class="action-btn add-btn" onclick="showAddForm('fournisseur')">Ajouter</button>
+          <button class="action-btn edit-btn" onclick="editSelected('fournisseur')">Modifier</button>
+          <button class="action-btn delete-btn" onclick="deleteSelected('fournisseur')">Supprimer</button>
+          <button class="action-btn verify-btn" onclick="verifySelected('fournisseur')">Vérifier</button>
+        </div>
+        <!-- Formulaire d'ajout de fournisseur -->
+        <form method="post" action="{% url 'stock:add_fournisseur' %}" id="fournisseurForm">
+          {% csrf_token %}
+          <label for="email_fournisseur">Email</label>
+          <input type="email" id="email_fournisseur" name="email" required />
+
+          <label for="libelle">Libellé</label>
+          <input type="text" id="libelle" name="libelle" required maxlength="255" />
+
+          <label for="adresse_fournisseur">Adresse</label>
+          <input type="text" id="adresse_fournisseur" name="adresse" required maxlength="255" />
+
+          <label for="telephone_fournisseur">Téléphone</label>
+          <input type="tel" id="telephone_fournisseur" name="telephone" required maxlength="20" />
+
+          <button type="submit">Ajouter Fournisseur</button>
+        </form>
+
+        <!-- Tableau des fournisseurs -->
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" onclick="toggleAll('fournisseur')" /></th>
+              <th>Email</th><th>Libellé</th><th>Adresse</th><th>Téléphone</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for fournisseur in fournisseurs %}
+              <tr>
+                <td><input type="checkbox" class="select-row" data-id="{{ fournisseur.id }}" data-type="fournisseur" /></td>
+                <td>{{ fournisseur.email }}</td>
+                <td>{{ fournisseur.libelle }}</td>
+                <td>{{ fournisseur.adresse }}</td>
+                <td>{{ fournisseur.telephone }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" style="text-align:center; color:#888;">Aucun fournisseur ajouté</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section Statistiques -->
+      <section id="stats">
+        <h1 class="section-title">Statistiques</h1>
+        <!-- Cartes de statistiques -->
+        <div class="stats-cards">
+          <div class="stats-card">
+            <h3>{{ stats.clients_count }}</h3>
+            <p>Clients</p>
+          </div>
+          <div class="stats-card">
+            <h3>{{ stats.produits_count }}</h3>
+            <p>Produits</p>
+          </div>
+          <div class="stats-card">
+            <h3>{{ stats.achats_count }}</h3>
+            <p>Achats</p>
+          </div>
+          <div class="stats-card">
+            <h3>{{ stats.fournisseurs_count }}</h3>
+            <p>Fournisseurs</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Boîte de dialogue de confirmation -->
+  <div id="confirmDialog" class="confirm-dialog">
+    <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+    <div class="buttons">
+      <button onclick="confirmAction(true)" class="action-btn">Confirmer</button>
+      <button onclick="confirmAction(false)" class="action-btn">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Script JavaScript pour la gestion des actions -->
+  <script>
+    // Fonction pour afficher/masquer les formulaires d'ajout
+    function showAddForm(type) {
+      const form = document.getElementById(type + 'Form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Fonction pour sélectionner/désélectionner toutes les cases à cocher d'un type
+    function toggleAll(type) {
+      const checkboxes = document.querySelectorAll(`input[data-type="${type}"]`);
+      const headerCheckbox = document.querySelector(`#${type}s th input[type="checkbox"]`);
+      checkboxes.forEach(cb => cb.checked = headerCheckbox.checked);
+    }
+
+    // Fonction pour obtenir les IDs des éléments sélectionnés
+    function getSelectedIds(type) {
+      const checkboxes = document.querySelectorAll(`input[data-type="${type}"]:checked`);
+      return Array.from(checkboxes).map(cb => cb.dataset.id);
+    }
+
+    // Variables pour stocker l'action en cours et le type d'élément
+    let currentAction = null;
+    let currentType = null;
+
+    // Fonction pour gérer la modification d'un élément
+    function editSelected(type) {
+      const ids = getSelectedIds(type);
+      // Vérifie qu'un seul élément est sélectionné
+      if (ids.length !== 1) {
+        alert('Veuillez sélectionner un seul élément à modifier.');
+        return;
+      }
+      // Définition des URLs pour chaque type d'élément
+      const urls = {
+        'client': "{% url 'stock:edit_client' 0 %}".replace('0', ids[0]),
+        'produit': "{% url 'stock:edit_produit' 0 %}".replace('0', ids[0]),
+        'achat': "{% url 'stock:edit_achat' 0 %}".replace('0', ids[0]),
+        'fournisseur': "{% url 'stock:edit_fournisseur' 0 %}".replace('0', ids[0])
+      };
+      // Redirection vers la page d'édition
+      window.location.href = urls[type];
+    }
+
+    // Fonction pour gérer la suppression d'éléments
+    function deleteSelected(type) {
+      const ids = getSelectedIds(type);
+      // Vérifie qu'au moins un élément est sélectionné
+      if (ids.length === 0) {
+        alert('Veuillez sélectionner au moins un élément à supprimer.');
+        return;
+      }
+      // Configure la boîte de dialogue de confirmation
+      currentAction = 'delete';
+      currentType = type;
+      document.getElementById('confirmMessage').textContent = 'Êtes-vous sûr de vouloir supprimer les éléments sélectionnés ?';
+      document.getElementById('confirmDialog').style.display = 'block';
+    }
+
+    // Fonction pour vérifier les éléments sélectionnés
+    function verifySelected(type) {
+      const ids = getSelectedIds(type);
+      // Vérifie qu'au moins un élément est sélectionné
+      if (ids.length === 0) {
+        alert('Veuillez sélectionner au moins un élément à vérifier.');
+        return;
+      }
+      currentAction = 'verify';
+      currentType = type;
+      
+      // Définition des URLs pour chaque type d'élément
+      const urls = {
+        'client': "{% url 'stock:verify_client' %}",
+        'produit': "{% url 'stock:verify_produit' %}",
+        'achat': "{% url 'stock:verify_achat' %}",
+        'fournisseur': "{% url 'stock:verify_fournisseur' %}"
+      };
+
+      // Envoi de la requête de vérification
+      fetch(urls[type], {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+        },
+        body: JSON.stringify({ ids: ids })
+      })
+      .then(response => response.json())
+      .then(data => {
+        alert(data.message);
+      })
+      .catch(error => {
+        console.error('Erreur:', error);
+        alert('Une erreur est survenue lors de la vérification.');
+      });
+    }
+
+    // Fonction pour gérer la confirmation des actions
+    function confirmAction(confirmed) {
+      const dialog = document.getElementById('confirmDialog');
+      dialog.style.display = 'none';
+      
+      // Si l'action est confirmée et qu'il s'agit d'une suppression
+      if (confirmed && currentAction === 'delete') {
+        const ids = getSelectedIds(currentType);
+        // Définition des URLs pour chaque type d'élément
+        const urls = {
+          'client': "{% url 'stock:delete_client' %}",
+          'produit': "{% url 'stock:delete_produit' %}",
+          'achat': "{% url 'stock:delete_achat' %}",
+          'fournisseur': "{% url 'stock:delete_fournisseur' %}"
+        };
+
+        // Envoi de la requête de suppression
+        fetch(urls[currentType], {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+          },
+          body: JSON.stringify({ ids: ids })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            window.location.reload();
+          } else {
+            alert(data.message || 'Une erreur est survenue.');
+          }
+        })
+        .catch(error => {
+          console.error('Erreur:', error);
+          alert('Une erreur est survenue lors de la suppression.');
+        });
+      }
+    }
+  </script>
+</body>
+</html>

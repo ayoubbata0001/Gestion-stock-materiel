@@ -1,0 +1,50 @@
+{# Hérite du template de base #}
+{% extends "stock/base.html" %}
+
+{# Bloc de contenu principal #}
+{% block content %}
+{# Conteneur du formulaire d'édition avec style prédéfini #}
+<div class="edit-form-container">
+    <h1>Modifier le client</h1>
+    {# Formulaire de modification avec méthode POST #}
+    <form method="post">
+        {% csrf_token %}  {# Protection CSRF #}
+        
+        {# Champ Nom #}
+        <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" value="{{ client.nom }}" required>
+        </div>
+        
+        {# Champ Prénom #}
+        <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" value="{{ client.prenom }}">
+        </div>
+        
+        {# Champ Email #}
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ client.email }}">
+        </div>
+        
+        {# Champ Adresse #}
+        <div class="form-group">
+            <label for="adresse">Adresse</label>
+            <input type="text" id="adresse" name="adresse" value="{{ client.adresse }}">
+        </div>
+        
+        {# Champ Téléphone #}
+        <div class="form-group">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone" value="{{ client.telephone }}">
+        </div>
+        
+        {# Boutons d'action #}
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Enregistrer</button>
+            <a href="{% url 'stock:dashboard' %}" class="btn-cancel">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %} 

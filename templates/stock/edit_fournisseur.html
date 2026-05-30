@@ -1,0 +1,44 @@
+{# Hérite du template de base #}
+{% extends "stock/base.html" %}
+
+{# Bloc de contenu principal #}
+{% block content %}
+{# Conteneur du formulaire d'édition avec style prédéfini #}
+<div class="edit-form-container">
+    <h1>Modifier le fournisseur</h1>
+    {# Formulaire de modification avec méthode POST #}
+    <form method="post">
+        {% csrf_token %}  {# Protection CSRF #}
+        
+        {# Champ Libellé (nom du fournisseur) #}
+        <div class="form-group">
+            <label for="libelle">Libellé</label>
+            <input type="text" id="libelle" name="libelle" value="{{ fournisseur.libelle }}" required>
+        </div>
+        
+        {# Champ Email du fournisseur #}
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ fournisseur.email }}">
+        </div>
+        
+        {# Champ Téléphone du fournisseur #}
+        <div class="form-group">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone" value="{{ fournisseur.telephone }}">
+        </div>
+        
+        {# Champ Adresse du fournisseur #}
+        <div class="form-group">
+            <label for="adresse">Adresse</label>
+            <input type="text" id="adresse" name="adresse" value="{{ fournisseur.adresse }}">
+        </div>
+        
+        {# Boutons d'action #}
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Enregistrer</button>
+            <a href="{% url 'stock:dashboard' %}" class="btn-cancel">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %} 
